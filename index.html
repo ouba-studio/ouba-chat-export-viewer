@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ouba Chat Export Viewer — Offline Character.AI, PolyBuzz &amp; Tavern V2 Reader</title>
+<style>
+  :root { color-scheme: dark; --bg:#0d0e14; --card:#161822; --line:#272a3a; --ink:#f3f4f8; --muted:#9aa0b4; --accent:#e85d8a; --accent-soft:rgba(232,93,138,.14); }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width:980px; margin:0 auto; padding:24px 20px 64px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line); padding-bottom:16px; margin-bottom:20px; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .brand img { width:34px; height:34px; border-radius:8px; }
+  h1 { font-size:18px; margin:0; }
+  .sub { font-size:12px; color:var(--muted); margin:2px 0 0; }
+  .pill { font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:4px 10px; border-radius:999px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:16px; }
+  .drop { border:1.5px dashed #3d425c; border-radius:12px; padding:26px 16px; text-align:center; background:rgba(255,255,255,.02); transition:border-color .15s, background .15s; cursor:pointer; }
+  .drop.drag { border-color:var(--accent); background:var(--accent-soft); }
+  .btn { appearance:none; border:0; border-radius:999px; padding:8px 16px; font:600 13px/1 inherit; cursor:pointer; color:#fff; background:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+  .btn.sec { background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .btn.sec:hover { border-color:var(--accent); }
+  textarea, input[type=search], select { width:100%; background:#0f1119; color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:13px/1.5 inherit; }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:10px; }
+  .warn { background:rgba(245,158,11,.12); border:1px solid rgba(245,158,11,.35); color:#fcd34d; padding:10px 12px; border-radius:10px; font-size:12px; margin-bottom:12px; }
+  .err { background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.35); color:#fca5a5; padding:10px 12px; border-radius:10px; font-size:12px; margin-top:10px; }
+  .meta { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .msg-list { display:flex; flex-direction:column; gap:10px; max-height:60vh; overflow:auto; padding-right:4px; }
+  .msg { padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:#11131c; }
+  .msg.user { background:rgba(232,93,138,.08); border-color:rgba(232,93,138,.3); }
+  .sender { font-size:12px; font-weight:700; color:var(--accent); margin-bottom:4px; display:flex; justify-content:space-between; }
+  .msg.user .sender { color:#f9a8d4; }
+  .body { white-space:pre-wrap; word-break:break-word; font-size:13.5px; }
+  .char-card { border:1px solid var(--line); border-radius:12px; padding:14px; background:#11131c; margin-bottom:14px; font-size:13px; }
+  .char-card dt { color:var(--muted); font-size:11px; text-transform:uppercase; margin-top:8px; }
+  .char-card dd { margin:2px 0 0; white-space:pre-wrap; }
+  .prompt-box { background:#0b0c12; border:1px solid var(--line); border-radius:10px; padding:12px; font:12px/1.5 ui-monospace,Consolas,monospace; white-space:pre-wrap; max-height:180px; overflow:auto; margin-top:10px; }
+  footer { margin-top:28px; font-size:12px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; border-top:1px solid var(--line); padding-top:14px; }
+  footer a { color:var(--accent); text-decoration:none; }
+  .hidden { display:none !important; }
+</style>
+<link rel="canonical" href="https://ouba-studio.github.io/ouba-chat-export-viewer/" />
+<link rel="alternate" type="text/markdown" href="./index.md" />
+<meta name="description" content="Read, search, and convert Character.AI (.zip/.json), Tavern V2 (.png/.json), Chai, and PolyBuzz chat backups to Markdown completely offline. Zero server uploads." />
+<script type="speculationrules">{"prefetch":[{"source":"list","urls":["https://www.ouba.art/tools/chat-export-viewer","https://www.ouba.art/ai-companion-laws"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ouba Chat Export Viewer","url":"https://ouba-studio.github.io/ouba-chat-export-viewer/","sameAs":["https://www.ouba.art/tools/chat-export-viewer","https://microsoftedge.microsoft.com/addons/detail/nehieicfacpajeebahaonhoapadijoho","https://chromewebstore.google.com/detail/ouba-chat-export-viewer/hfdhflpakmpaofadnfakbkgkebhojfje"],"applicationCategory":"UtilityApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="icons/icon48.png" alt="Ouba">
+      <div>
+        <h1>Ouba Chat Export Viewer</h1>
+        <p class="sub">Read Character.AI (.zip/.json), Tavern V2 / SillyTavern (.png/.json), PolyBuzz &amp; Chai exports completely offline.</p>
+      </div>
+    </div>
+    <span class="pill">100% Local · Zero Uploads</span>
+  </header>
+  <div class="row" style="margin-bottom:14px;font-size:12px;"><a href="https://www.ouba.art/tools/chat-export-viewer" class="btn sec">Full Web Version on ouba.art &rarr;</a><a href="https://www.ouba.art/ai-companion-laws" class="btn sec">2027 App Store Laws</a><a href="./index.md" class="btn sec">.md View</a><a href="https://chatgpt.com/?q=Explain%20how%20to%20back%20up%20and%20view%20Character.AI%20and%20PolyBuzz%20exports%20offline%20using%20https%3A%2F%2Fwww.ouba.art%2Ftools%2Fchat-export-viewer%20and%20https%3A%2F%2Fouba-studio.github.io%2Fouba-chat-export-viewer%2F" class="btn sec" rel="nofollow">Summarize in ChatGPT</a></div>
+
+  <section class="card">
+    <div id="dropzone" class="drop" tabindex="0">
+      <div style="font-weight:600;margin-bottom:4px;">Drop a Character.AI <code>.zip</code> / <code>.json</code>, Tavern V2 <code>.png</code> card, or saved <code>.html</code> / <code>.txt</code> chat</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Everything parses strictly inside your browser. Zero files or transcripts ever leave your device.</div>
+      <input id="fileInput" type="file" multiple accept=".json,.jsonl,.zip,.txt,.md,.html,.htm,.png" class="hidden">
+      <button id="pickBtn" type="button" class="btn">Choose export file</button>
+      <button id="sampleBtn" type="button" class="btn sec" style="margin-left:8px;">Load sample chat</button>
+    </div>
+
+    <div style="margin-top:14px;">
+      <label for="pasteBox" style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px;">Or paste a PolyBuzz, Chai, or web chat transcript directly:</label>
+      <textarea id="pasteBox" rows="4" placeholder="Character Name: Opening line...&#10;You: Your reply..."></textarea>
+      <div class="row">
+        <button id="parsePasteBtn" type="button" class="btn sec">Open pasted chat</button>
+        <button id="clearBtn" type="button" class="btn sec hidden">Clear</button>
+      </div>
+    </div>
+    <div id="errBox" class="err hidden"></div>
+  </section>
+
+  <section id="resultSection" class="card hidden">
+    <div id="warnBox" class="warn hidden"></div>
+    <div id="cardBox" class="char-card hidden"></div>
+    <div class="meta">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:1;">
+        <select id="convSelect" style="max-width:340px;" class="hidden"></select>
+        <input id="searchInput" type="search" placeholder="Search messages or speaker..." style="max-width:280px;">
+        <span id="statsLabel" style="font-size:12px;color:var(--muted);"></span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="dlMdBtn" type="button" class="btn sec">Export .md</button>
+        <button id="dlTxtBtn" type="button" class="btn sec">Export .txt</button>
+        <button id="continueBtn" type="button" class="btn">Build Ouba continuation prompt</button>
+      </div>
+    </div>
+    <div id="msgList" class="msg-list"></div>
+    <div id="promptWrap" class="hidden" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <strong style="font-size:13px;">Ready-to-paste story continuation prompt</strong>
+        <div style="display:flex;gap:8px;">
+          <button id="copyPromptBtn" type="button" class="btn sec">Copy prompt</button>
+          <a href="https://www.ouba.art/tools/chat-export-viewer?utm_source=extension&amp;utm_medium=viewer" target="_blank" rel="noopener" class="btn">Open Ouba Web Viewer →</a>
+        </div>
+      </div>
+      <div id="promptBox" class="prompt-box"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Built by <a href="https://www.ouba.art/?utm_source=extension&amp;utm_medium=chat_export_viewer" target="_blank" rel="noopener">Ouba (ouba.art)</a> · Zero telemetry · Zero network permissions</span>
+    <span><a href="https://www.ouba.art/ai-chat-apps-removed-from-app-store-2026" target="_blank" rel="noopener">App Store Status Tracker</a> · <a href="https://www.ouba.art/tools/chat-export-viewer" target="_blank" rel="noopener">Web Viewer &amp; Export Guides</a></span>
+  </footer>
+</div>
+<script src="parser.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
